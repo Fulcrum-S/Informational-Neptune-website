@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;300;400&display=swap');
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #e0e8ff;
+  background: radial-gradient(circle at top, #081429, #000);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== STAR BACKGROUND ===== */
+.stars, .stars::before, .stars::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 200%;
+  height: 200%;
+  background-repeat: repeat;
+  background-size: 3px 3px;
+  animation: moveStars 200s linear infinite;
+  z-index: 0;
+}
+.stars {
+  background-image: radial-gradient(white 1px, transparent 1px);
+  opacity: 0.2;
+}
+.stars::before {
+  background-image: radial-gradient(#6faeff 1px, transparent 1px);
+  opacity: 0.15;
+  animation-duration: 250s;
+}
+.stars::after {
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  opacity: 0.1;
+  animation-duration: 300s;
+}
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0, 0, 40, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  box-shadow: 0 0 20px rgba(0,150,255,0.3);
+}
+.logo {
+  font-weight: 700;
+  color: #7cc4ff;
+  letter-spacing: 1px;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5em;
+  margin: 0;
+}
+.navbar a {
+  color: #a8c0ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.navbar a:hover {
+  color: #7cc4ff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 950px;
+  margin: 60px auto;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px rgba(0, 150, 255, 0.2);
+}
+
+/* ===== HEADINGS ===== */
+h1, h2, h3 {
+  text-align: center;
+  color: #7cc4ff;
+  letter-spacing: 1px;
+}
+h3 {
+  color: #a8c0ff;
+  font-weight: 400;
+  margin-top: -10px;
+}
+
+/* ===== TEXT ===== */
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ===== LISTS ===== */
+ul {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+ul li {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: background 0.3s;
+}
+ul li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== LINKS ===== */
+a {
+  color: #7cc4ff;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+a:hover {
+  border-color: #7cc4ff;
+}
+
+/* ===== IMAGES ===== */
+img {
+  display: block;
+  max-width: 75%;
+  margin: 25px auto;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 120, 255, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(124, 196, 255, 0.5);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #a0b9ff;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+  .container {
+    margin: 30px 20px;
+    padding: 25px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+}
